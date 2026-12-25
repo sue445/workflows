@@ -8,11 +8,12 @@ on:
         description: repo name (e.g. user/repo)
         type: string
         required: true
+      client-id:
+        description: GitHub App client ID
+        type: string
+        required: true
 
     secrets:
-      app-id:
-        description: GitHub App ID
-        required: true
       private-key:
         description: GitHub App private key
         required: true
@@ -35,7 +36,7 @@ jobs:
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
-          client-id: ${{ secrets.app-id }}
+          client-id: ${{ inputs.client-id }}
           private-key: ${{ secrets.private-key }}
           permission-contents: write
           permission-pull-requests: write
