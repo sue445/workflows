@@ -49,7 +49,8 @@ jobs:
       - name: Create `security` label if it doesn't exist
         if: steps.metadata.outputs.ghsa-id != ''
         run: |
-          if ! gh label list --json name --jq '.[].name' | grep -qx "security"; then
+          labels=$(gh label list --json name --jq '.[].name')
+          if ! grep -qx "security" <<< "$labels"; then
             gh label create "security" --color "ffc107" --description "Security related issues or PRs"
             echo "[INFO] Created security label"
           fi
