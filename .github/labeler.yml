@@ -1,3 +1,7 @@
+bundler-updater:
+  - changed-files:
+      - any-glob-to-any-file: ".github/workflows/bundler-updater.yml"
+
 dependabot-auto-merge:
   - changed-files:
       - any-glob-to-any-file: ".github/workflows/dependabot-auto-merge.yml"
