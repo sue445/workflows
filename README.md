@@ -28,9 +28,9 @@ jobs:
     uses: sue445/workflows/.github/workflows/dependabot-auto-merge.yml@main
     with:
       repo-name: sue445/repo-name
+      client-id: ${{ vars.GH_APP_CLIENT_ID }}
     secrets:
       # TODO: Set secrets to Dependabot secrets
-      app-id: ${{ secrets.GH_APP_ID }}
       private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
       # slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
 ```
@@ -61,9 +61,9 @@ jobs:
     uses: sue445/workflows/.github/workflows/dependabot-security-alert.yml@main
     with:
       repo-name: sue445/repo-name
+      client-id: ${{ vars.GH_APP_CLIENT_ID }}
     secrets:
       # TODO: Set secrets to Dependabot secrets
-      app-id: ${{ secrets.GH_APP_ID }}
       private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
       # slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
 ```
@@ -152,12 +152,12 @@ on:
 jobs:
   build:
     uses: sue445/workflows/.github/workflows/rbs-collection-updater.yml@main
-    # with:
-    #   assignees: sue445
-    #   auto-merge: true
-    #   ruby-version: ruby
+    with:
+      client-id: ${{ vars.GH_APP_CLIENT_ID }}
+      # assignees: sue445
+      # auto-merge: true
+      # ruby-version: ruby
     secrets:
-      app-id: ${{ secrets.GH_APP_ID }}
       private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
       # slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
 ```
@@ -226,7 +226,7 @@ e.g.
 - uses: sue445/workflows/.github/actions/terraform-auto-merge@main
   with:
     # TODO: Set secrets to Dependabot secrets
-    app-id: ${{ secrets.GH_APP_ID }}
+    client-id: ${{ vars.GH_APP_CLIENT_ID }}
     private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
     # plan-path: tfplan
     # bot-name: ""
@@ -254,10 +254,10 @@ on:
 jobs:
   terraform-version-updater:
     uses: sue445/workflows/.github/workflows/terraform-version-updater.yml@main
-    # with:
-    #   assignees: sue445
+    with:
+      client-id: ${{ vars.GH_APP_CLIENT_ID }}
+      # assignees: sue445
     secrets:
-      app-id: ${{ secrets.GH_APP_ID }}
       private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
       # slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
 ```
