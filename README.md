@@ -3,6 +3,43 @@
 
 [![test](https://github.com/sue445/workflows/actions/workflows/test.yml/badge.svg)](https://github.com/sue445/workflows/actions/workflows/test.yml)
 
+## [bundler-updater](.github/workflows/bundler-updater.yml)
+Run `bundle update --bundler` and create Pull Request for `Gemfile.lock`
+
+> [!IMPORTANT]
+> Requires followings when enabling `auto-merge`
+>
+> * [Allow auto-merge](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-auto-merge-for-pull-requests-in-your-repository#managing-auto-merge)
+> * Enable [Require status checks before merging](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#require-status-checks-before-merging) and add checks to "Status checks that are required"
+
+e.g.
+
+```yml
+name: bundler-updater
+
+on:
+  schedule:
+    - cron: "0 0 1 * *" # Run monthly
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: sue445/workflows/.github/workflows/bundler-updater.yml@main
+    with:
+      client-id: ${{ vars.GH_APP_CLIENT_ID }}
+      # assignees: sue445
+      # auto-merge: true
+      # ruby-version: ruby
+    secrets:
+      private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+      # slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
+```
+
+Permissions required for [GitHub App](https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/about-creating-github-apps)
+
+* Contents : Read and write
+* Pull requests : Read and write
+
 ## [dependabot-auto-merge](.github/workflows/dependabot-auto-merge.yml)
 Auto-merge Dependabot PR
 
