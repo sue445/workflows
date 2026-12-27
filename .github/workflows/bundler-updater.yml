@@ -61,7 +61,7 @@ jobs:
           title: "Update bundler in Gemfile.lock"
           body: "Automated changes by [bundler-updater](https://github.com/sue445/workflows/blob/main/.github/workflows/bundler-updater.yml) GitHub action"
           commit-message: "Run `bundle update --bundler`"
-          labels: bundler-updater
+          labels: bundler-updater,chore
           branch: bundler-updater
           branch-suffix: short-commit-hash
           assignees: ${{ inputs.assignees }}
