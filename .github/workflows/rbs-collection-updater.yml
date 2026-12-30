@@ -3,6 +3,10 @@
 on:
   workflow_call:
     inputs:
+      repo-name:
+        description: repo name (e.g. user/repo)
+        type: string
+        required: true
       client-id:
         description: GitHub App client ID
         type: string
@@ -35,6 +39,8 @@ jobs:
     name: Update rbs_collection.lock.yaml
 
     runs-on: ubuntu-latest
+
+    if: github.repository == inputs.repo-name
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
