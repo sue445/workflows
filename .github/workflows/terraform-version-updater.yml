@@ -1,6 +1,10 @@
 on:
   workflow_call:
     inputs:
+      repo-name:
+        description: repo name (e.g. user/repo)
+        type: string
+        required: true
       assignees:
         description: PR assignees
         type: string
@@ -23,6 +27,8 @@ jobs:
     name: Upgrade Terraform to latest version
 
     runs-on: ubuntu-slim
+
+    if: github.repository == inputs.repo-name
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

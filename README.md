@@ -26,6 +26,7 @@ jobs:
   build:
     uses: sue445/workflows/.github/workflows/bundler-updater.yml@main
     with:
+      repo-name: sue445/repo-name
       client-id: ${{ vars.GH_APP_CLIENT_ID }}
       # assignees: sue445
       # auto-merge: true
@@ -190,6 +191,7 @@ jobs:
   build:
     uses: sue445/workflows/.github/workflows/rbs-collection-updater.yml@main
     with:
+      repo-name: sue445/repo-name
       client-id: ${{ vars.GH_APP_CLIENT_ID }}
       # assignees: sue445
       # auto-merge: true
@@ -292,6 +294,7 @@ jobs:
   terraform-version-updater:
     uses: sue445/workflows/.github/workflows/terraform-version-updater.yml@main
     with:
+      repo-name: sue445/repo-name
       client-id: ${{ vars.GH_APP_CLIENT_ID }}
       # assignees: sue445
     secrets:
